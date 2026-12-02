@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-motion="still">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare three visual directions for TeamFit's request review workspace.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#f1f3f1">
+  <title>TeamFit brand directions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d3039;
+      --muted: #536871;
+      --line: #d7ddda;
+      --ground: #f1f3f1;
+      --paper: #fff;
+      --status-warn-bg: #fff2dc;
+      --status-warn-ink: #68450d;
+      --status-warn-line: #e5c992;
+      --status-ready-bg: #eaf3f7;
+      --status-ready-ink: #1b5572;
+      --status-ready-line: #b7d4e4;
+      --status-good-bg: #eaf4ed;
+      --status-good-ink: #245b43;
+      --status-good-line: #b8d5c7;
+      --status-muted-bg: #f0f2f4;
+      --status-muted-ink: #425567;
+      --status-muted-line: #d2dae0;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--ground); font-size: 15px; line-height: 1.5; }
+    a { color: inherit; text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #28758a; outline-offset: 2px; }
+    .page-topbar { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 32px; border-bottom: 1px solid var(--line); background: var(--paper); }
+    .page-topbar a { color: #155d75; font-size: 13px; font-weight: 600; }
+    .page-topbar span { color: var(--muted); font-size: 12px; }
+    main { width: min(100% - 48px, 1500px); margin: 0 auto; padding: 30px 0 48px; }
+    .intro { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 24px; }
+    .intro h1 { margin: 0; font-size: clamp(30px, 3vw, 42px); line-height: 1.08; letter-spacing: -.035em; font-weight: 600; }
+    .intro p { max-width: 62ch; margin: 8px 0 0; color: var(--muted); }
+    .baseline { flex: 0 0 310px; padding: 12px 0 2px 16px; border-left: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .baseline strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 13px; }
+    .baseline-logo { display: inline-flex; align-items: center; gap: 7px; margin-right: 5px; color: var(--ink); font-size: 13px; font-weight: 600; }
+    .baseline-mark { display: grid; width: 20px; height: 20px; place-items: center; border-radius: 4px; background: #142f45; color: white; font-size: 9px; font-weight: 700; }
+    .direction-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
+    .direction {
+      --brand: #80513f;
+      --accent: #b86d48;
+      --canvas: #f6f0e7;
+      --surface: #fffdf9;
+      --text: #302a25;
+      --border: #d9cfc4;
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid #d5dad6;
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: 0 2px 8px rgb(23 43 52 / 5%);
+    }
+    .direction[data-direction="professional"] {
+      --brand: #165d76;
+      --accent: #bf873c;
+      --canvas: #f1f5f5;
+      --surface: #fff;
+      --text: #18313c;
+      --border: #cfdadd;
+    }
+    .direction[data-direction="expressive"] {
+      --brand: #285e8a;
+      --accent: #ca6250;
+      --canvas: #f2f4f0;
+      --surface: #fff;
+      --text: #1d303a;
+      --border: #d4dcd8;
+    }
+    .direction-heading { min-height: 93px; }
+    .direction-kicker { color: var(--brand); font-size: 12px; font-weight: 600; }
+    .direction-heading h2 { margin: 2px 0 4px; color: var(--text); font-size: 21px; line-height: 1.2; letter-spacing: -.02em; }
+    .direction-heading p { margin: 0; color: #465e68; font-size: 13px; line-height: 1.45; }
+    [data-direction="warm"] .direction-heading h2,
+    [data-direction="warm"] .brand-name,
+    [data-direction="warm"] .mock-request-title,
+    [data-direction="warm"] .mock-section-title { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: 0; }
+    .logo-preview { margin-top: 12px; }
+    .subheading { margin: 0 0 6px; color: #4a6068; font-size: 11px; font-weight: 600; }
+    .sample-header { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 11px; border: 1px solid var(--border); border-radius: 7px; background: var(--canvas); color: var(--text); }
+    .sample-brand { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+    .brand-mark { display: block; width: 24px; height: 24px; flex: none; }
+    .brand-name { font-size: 16px; font-weight: 600; letter-spacing: -.015em; }
+    [data-direction="professional"] .brand-name { font-weight: 600; }
+    [data-direction="expressive"] .brand-name { font-weight: 700; letter-spacing: -.04em; }
+    .sample-note { color: #536871; font-size: 10px; white-space: nowrap; }
+    .palette { margin-top: 14px; }
+    .palette-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .swatch { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 6px; min-width: 0; }
+    .swatch-chip { width: 24px; height: 24px; border: 1px solid rgb(24 49 60 / 16%); border-radius: 5px; }
+    .swatch-label { min-width: 0; color: var(--text); font-size: 11px; line-height: 1.15; }
+    .swatch-label strong { display: block; font-size: 11px; font-weight: 600; }
+    .swatch-label code { color: #52666e; font: 10px/1.2 "IBM Plex Sans", sans-serif; }
+    .status-palette { margin-top: 12px; }
+    .status-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    .status-item { display: block; min-width: 0; min-height: 44px; padding: 5px 6px; border: 1px solid; border-radius: 5px; font-size: 11px; font-weight: 600; line-height: 1.2; }
+    .status-item code { display: block; margin-top: 3px; color: inherit; font: 10px/1.2 "IBM Plex Sans", sans-serif; opacity: .9; }
+    .status-item.warning { border-color: var(--status-warn-line); background: var(--status-warn-bg); color: var(--status-warn-ink); }
+    .status-item.ready { border-color: var(--status-ready-line); background: var(--status-ready-bg); color: var(--status-ready-ink); }
+    .status-item.good { border-color: var(--status-good-line); background: var(--status-good-bg); color: var(--status-good-ink); }
+    .status-item.muted { border-color: var(--status-muted-line); background: var(--status-muted-bg); color: var(--status-muted-ink); }
+    .mock-label { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 6px; color: #4a6068; font-size: 11px; font-weight: 600; }
+    .mock-label span { color: #647780; font-size: 10px; font-weight: 400; }
+    .app-frame { overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: var(--canvas); color: var(--text); }
+    .app-topbar { display: flex; align-items: center; justify-content: space-between; min-height: 36px; padding: 0 9px; border-bottom: 1px solid var(--border); background: var(--surface); }
+    .app-topbar .brand-mark { width: 20px; height: 20px; }
+    .app-topbar .brand-name { font-size: 13px; }
+    .app-topbar .sample-note { font-size: 9px; }
+    .mock-request-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 10px 8px; border-bottom: 1px solid var(--border); }
+    .mock-request-title { margin: 0; color: var(--text); font-size: 16px; line-height: 1.1; font-weight: 600; }
+    .mock-current-status { flex: none; padding: 3px 6px; border: 1px solid var(--status-warn-line); border-radius: 4px; background: var(--status-warn-bg); color: var(--status-warn-ink); font-size: 10px; font-weight: 600; }
+    .mock-tools { display: flex; gap: 6px; padding: 6px 10px; border-bottom: 1px solid var(--border); color: var(--text); font-size: 9px; font-weight: 500; }
+    .mock-tools span { padding: 2px 5px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); }
+    .mock-columns { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(145px, .92fr); gap: 10px; padding: 10px; }
+    .mock-main { min-width: 0; }
+    .mock-section-title { margin: 0; color: var(--text); font-size: 13px; line-height: 1.2; font-weight: 600; }
+    .mock-description { margin: 5px 0; color: var(--text); font-size: 10px; line-height: 1.35; }
+    .mock-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; color: var(--brand); font-size: 9px; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .mock-details-title { margin: 0 0 2px; color: var(--text); font-size: 12px; font-weight: 600; }
+    .mock-row { display: grid; grid-template-columns: 75px minmax(0, 1fr); gap: 5px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .mock-row dt { color: #536871; font-size: 10px; font-weight: 600; }
+    .mock-row dd { min-width: 0; margin: 0; color: var(--text); font-size: 10px; font-weight: 600; line-height: 1.3; }
+    .mock-followup { display: block; margin-top: 3px; color: var(--status-warn-ink); font-size: 9px; font-weight: 500; }
+    .mock-next { min-width: 0; padding: 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+    .mock-next h4 { margin: 0; color: var(--text); font-size: 13px; }
+    .mock-next > p { margin: 3px 0 7px; color: #536871; font-size: 9px; line-height: 1.35; }
+    .mock-button { display: block; width: 100%; min-height: 28px; margin: 5px 0; padding: 4px 5px; border: 1px solid var(--brand); border-radius: 4px; background: var(--brand); color: white; font: 600 10px/1.2 "IBM Plex Sans", sans-serif; text-align: center; }
+    .mock-button.secondary { border-color: #b9c9d4; background: var(--surface); color: var(--text); }
+    .mock-button.hold { border-color: var(--status-warn-line); background: #fff8eb; color: var(--status-warn-ink); }
+    .mock-next label { display: block; margin: 6px 0 3px; color: var(--text); font-size: 9px; font-weight: 600; line-height: 1.25; }
+    .mock-next select, .mock-next textarea { display: block; width: 100%; margin-top: 3px; border: 1px solid var(--border); border-radius: 4px; background: #f1f3f2; color: #52656d; font: 9px/1.3 "IBM Plex Sans", sans-serif; }
+    .mock-next select { min-height: 25px; padding: 3px; }
+    .mock-next textarea { min-height: 50px; padding: 5px; resize: none; }
+    .mock-checkbox { display: flex !important; align-items: start; gap: 4px; font-weight: 500 !important; }
+    .mock-checkbox input { width: 10px; height: 10px; flex: none; margin: 1px 0 0; accent-color: var(--brand); }
+    .mock-decision { min-height: 29px; }
+    .mock-footer { padding: 7px 10px; border-top: 1px solid var(--border); color: #536871; font-size: 9px; }
+    footer { padding: 18px 24px 24px; color: #5a6d74; font-size: 12px; text-align: center; }
+    @media (max-width: 1199px) {
+      main { width: min(100% - 40px, 900px); }
+      .direction-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .direction:last-child { grid-column: 1 / -1; }
+      .direction:last-child .mock-columns { grid-template-columns: minmax(0, 1.3fr) minmax(180px, .8fr); }
+    }
+    @media (max-width: 900px) {
+      .page-topbar { padding: 0 16px; }
+      main { width: min(100% - 28px, 560px); padding-top: 22px; }
+      .intro { display: block; margin-bottom: 18px; }
+      .baseline { margin-top: 16px; }
+      .direction-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .direction:last-child { grid-column: auto; }
+      .direction:last-child .mock-columns { grid-template-columns: minmax(0, 1.18fr) minmax(145px, .92fr); }
+    }
+    @media (max-width: 430px) {
+      .direction { padding: 14px; }
+      .direction-heading { min-height: 0; }
+      .mock-columns { grid-template-columns: minmax(0, 1fr); }
+      .direction:last-child .mock-columns { grid-template-columns: minmax(0, 1fr); }
+      .mock-next { margin-top: 3px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-topbar">
+    <a href="/">Open the live workspace</a>
+    <span>TeamFit / Brand directions</span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Three directions for TeamFit</h1>
+        <p>All three use the same request and status; these static concepts leave the live workspace unchanged.</p>
+      </div>
+      <aside class="baseline" aria-label="Current brand baseline">
+        <strong>Current baseline</strong>
+        <span class="baseline-logo"><span class="baseline-mark" aria-hidden="true">TF</span>TeamFit</span>
+        24px TF mark #142F45, 16px IBM Plex Sans wordmark; action #0B5B7A, canvas #F4F5F1, surface #FFFFFF, text #1B3341, border #D8DEDB.
+      </aside>
+    </section>
+
+    <section class="direction-grid" aria-label="TeamFit brand directions">
+      <article class="direction" data-direction="warm" aria-labelledby="warm-title">
+        <header class="direction-heading">
+          <div class="direction-kicker">Direction 01</div>
+          <h2 id="warm-title">Warm and editorial</h2>
+          <p>Paper tones and a restrained rust action bring a considered studio feel to daily decisions.</p>
+        </header>
+        <section class="logo-preview" aria-label="Logo shown at current header size">
+          <h3 class="subheading">Header-size logo · 24px mark / 16px wordmark</h3>
+          <div class="sample-header">
+            <div class="sample-brand">
+              <svg class="brand-mark" viewBox="0 0 24 24" role="img" aria-label="TeamFit joined-pages mark">
+                <rect x="1" y="1" width="22" height="22" rx="6" fill="#80513f"/>
+                <path d="M6.5 7.2h7.2M10.1 7.2v9.7m0-4.1h6.4" fill="none" stroke="#fffdf9" stroke-linecap="round" stroke-width="1.8"/>
+                <circle cx="17.4" cy="7.2" r="2" fill="#e9b38e"/>
+              </svg>
+              <span class="brand-name">TeamFit</span>
+            </div>
+            <span class="sample-note">Request review</span>
+          </div>
+        </section>
+        <section class="palette" aria-label="Warm and editorial color palette">
+          <h3 class="subheading">Palette</h3>
+          <div class="palette-grid">
+            <div class="swatch"><span class="swatch-chip" style="background:#80513f"></span><span class="swatch-label"><strong>Primary action</strong><code>#80513F</code></span></div>
+            <div class="swatch"><span class="swatch-chip" style="background:#b86d48"></span><span class="swatch-label"><strong>Accent</strong><code>#B86D48</code></span></div>
+            <div class="swatch"><span class="swatch-chip" style="background:#f6f0e7"></span><span class="swatch-label"><strong>Background</strong><code>#F6F0E7</code></span></div>
+            <div class="swatch"><span class="swatch-chip" style="background:#fffdf9"></span><span class="swatch-label"><strong>Surface</strong><code>#FFFDF9</code></span></div>
+            <div class="swatch"><span class="swatch-chip" style="background:#302a25"></span><span class="swatch-label"><strong>Text</strong><code>#302A25</code></span></div>
+            <div class="swatch"><span class="swatch-chip" style="background:#d9cfc4"></span><span class="swatch-label"><strong>Border</strong><code>#D9CFC4</code></span></div>
+          </div>
+        </section>
+        <section class="status-palette" aria-label="Request status colors">
+          <h3 class="subheading">Request statuses</h3>
+          <div class="status-list">
+            <span class="status-item warning">Needs clarification<code>BG #FFF2DC · Text #68450D</code></span>
+            <span class="status-item ready">Ready for capacity check<code>BG #EAF3F7 · Text #1B5572</code></span>
+            <span class="status-item good">Potential candidates found<code>BG #EAF4ED · Text #245B43</code></span>
+            <span class="status-item muted">No potential candidate found<code>BG #F0F2F4 · Text #425567</code></span>
+          </div>
+        </section>
+        <div class="mock-label">Request review <span>Same data · Needs clarification</span></div>
+        <section class="app-frame" aria-label="Warm and editorial request review mockup">
+          <div class="app-topbar">
+            <div class="sample-brand">
+              <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#80513f"/><path d="M6.5 7.2h7.2M10.1 7.2v9.7m0-4.1h6.4" fill="none" stroke="#fffdf9" stroke-linecap="round" stroke-width="1.8"/><circle cx="17.4" cy="7.2" r="2" fill="#e9b38e"/></svg>
+              <span class="brand-name">TeamFit</span>
+            </div>
+            <span class="sample-note">Synthetic data</span>
+          </div>
+          <div class="mock-request-head"><h3 class="mock-request-title">Spring launch graphics</h3><span class="mock-current-status">Needs clarification</span></div>
+          <div class="mock-tools"><span>How review works</span><span>Demo scenarios</span></div>
+          <div class="mock-columns">
+            <div class="mock-main">
+              <h4 class="mock-section-title">What the client asked for</h4>
+              <p class="mock-description">Create campaign graphics for the spring launch.</p>
+              <div class="mock-links"><span>Review original request</span><span>Copy review summary</span></div>
+              <h4 class="mock-details-title">Request details</h4>
+              <dl class="mock-row"><dt>Required skill</dt><dd>Not confirmed<span class="mock-followup">Follow-up: Confirm the required skill.</span></dd></dl>
+              <dl class="mock-row"><dt>Effort</dt><dd>Not confirmed<span class="mock-followup">Follow-up: Confirm the effort estimate.</span></dd></dl>
+              <dl class="mock-row"><dt>Dates</dt><dd>Not confirmed<span class="mock-followup">Follow-up: Confirm the intended start date. Confirm the client deadline.</span></dd></dl>
+              <dl class="mock-row"><dt>Materials / approvals</dt><dd>Not confirmed<span class="mock-followup">Follow-up: Confirm required materials or approvals.</span></dd></dl>
+            </div>
+            <aside class="mock-next">
+              <h4>Next step</h4>
+              <p>Put the request on hold; confirm missing details.</p>
+              <button class="mock-button secondary" type="button" disabled>Check capacity</button>
+              <button class="mock-button hold" type="button" disabled>Prepare hold note</button>
+              <p class="mock-guidance">Draft only; it will not record a hold or replace your note.</p>
+              <label>Potential candidate<select disabled><option>Capacity not assessed</option></select></label>
+              <p class="mock-guidance">Check capacity before choosing a candidate. You can still record a hold.</p>
+              <label class="mock-checkbox"><input type="checkbox" disabled> I confirmed this candidate's schedule and dependencies allow on-time delivery.</label>
+              <label class="mock-checkbox"><input type="checkbox" disabled> Put this request on hold</label>
+              <label>Decision note / follow-up<textarea disabled>Example: Hold until the client confirms the deadline and supplies approved assets.</textarea></label>
+              <button class="mock-button mock-decision" type="button" disabled>Record decision for this session</button>
+            </aside>
+          </div>
+          <div class="mock-footer">This prototype does not save decisions, history, assignments, or client commitments after refresh.</div>
+        </section>
+      </article>
+
+      <article class="direction" data-direction="professional" aria-labelledby="professional-title">
+        <header class="direction-heading">
+          <div class="direction-kicker">Direction 02</div>
+          <h2 id="professional-title">Crisp and professional</h2>
+          <p>Cool blue-green, measured spacing, and a precise mark keep the work easy to scan all day.</p>
+        </header>
+        <section class="logo-preview" aria-label="Logo shown at current header size">
+          <h3 class="subheading">Header-size logo · 24px mark / 16px wordmark</h3>
+          <div class="sample-header">
+            <div class="sample-brand">
+              <svg class="brand-mark" viewBox="0 0 24 24" role="img" aria-label="TeamFit aligned-grid mark">
+                <rect x="1" y="1" width="22" height="22" rx="5" fill="#165d76"/>
+                <rect x="5" y="5" width="6" height="6" rx="1.5" fill="#fff"/>
+                <rect x="13" y="5" width="6" height="6" rx="1.5" fill="#bf873c"/>
+                <rect x="5" y="13" width="6" height="6" rx="1.5" fill="#9fc6cf"/>
+                <rect x="13" y="13" width="6" height="6" rx="1.5" fill="#fff"/>
+              </svg>
+              <span class="brand-name">TeamFit</span>
+            </div>
+            <span class="sample-note">Request review</span>
+          </div>
+        </section>
+        <section class="palette" aria-label="Crisp and professional color palette">
+          <h3 class="subheading">Palette</h3>
+          <div class="palette-grid">
+            <div class="swatch"><span class="swatch-chip" style="background:#165d76"></span><span class="swatch-label"><strong>Primary action</strong><code>#165D76</code></span></div>
+            <div class="swatch"><span class="swatch-chip" style="background:#bf873c"></span><span class="swatch-label"><strong>Accent</strong><code>#BF873C</code></span></div>
+            <div class="swatch"><span class="swatch-chip" style="background:#f1f5f5"></span><span class="swatch-label"><strong>Background</strong><code>#F1F5F5</code></span></div>
+            <div class="swatch"><span class="swatch-chip" style="background:#fff"></span><span class="swatch-label"><strong>Surface</strong><code>#FFFFFF</code></span></div>
+            <div class="swatch"><span class="swatch-chip" style="background:#18313c"></span><span class="swatch-label"><strong>Text</strong><code>#18313C</code></span></div>
+            <div class="swatch"><span class="swatch-chip" style="background:#cfdadd"></span><span class="swatch-label"><strong>Border</strong><code>#CFDADD</code></span></div>
+          </div>
+        </section>
+        <section class="status-palette" aria-label="Request status colors">
+          <h3 class="subheading">Request statuses</h3>
+          <div class="status-list">
+            <span class="status-item warning">Needs clarification<code>BG #FFF2DC · Text #68450D</code></span>
+            <span class="status-item ready">Ready for capacity check<code>BG #EAF3F7 · Text #1B5572</code></span>
+            <span class="status-item good">Potential candidates found<code>BG #EAF4ED · Text #245B43</code></span>
+            <span class="status-item muted">No potential candidate found<code>BG #F0F2F4 · Text #425567</code></span>
+          </div>
+        </section>
+        <div class="mock-label">Request review <span>Same data · Needs clarification</span></div>
+        <section class="app-frame" aria-label="Crisp and professional request review mockup">
+          <div class="app-topbar">
+            <div class="sample-brand">
+              <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#165d76"/><rect x="5" y="5" width="6" height="6" rx="1.5" fill="#fff"/><rect x="13" y="5" width="6" height="6" rx="1.5" fill="#bf873c"/><rect x="5" y="13" width="6" height="6" rx="1.5" fill="#9fc6cf"/><rect x="13" y="13" width="6" height="6" rx="1.5" fill="#fff"/></svg>
+              <span class="brand-name">TeamFit</span>
+            </div>
+            <span class="sample-note">Synthetic data</span>
+          </div>
+          <div class="mock-request-head"><h3 class="mock-request-title">Spring launch graphics</h3><span class="mock-current-status">Needs clarification</span></div>
+          <div class="mock-tools"><span>How review works</span><span>Demo scenarios</span></div>
+          <div class="mock-columns">
+            <div class="mock-main">
+              <h4 class="mock-section-title">What the client asked for</h4>
+              <p class="mock-description">Create campaign graphics for the spring launch.</p>
+              <div class="mock-links"><span>Review original request</span><span>Copy review summary</span></div>
+              <h4 class="mock-details-title">Request details</h4>
+              <dl class="mock-row"><dt>Required skill</dt><dd>Not confirmed<span class="mock-followup">Follow-up: Confirm the required skill.</span></dd></dl>
+              <dl class="mock-row"><dt>Effort</dt><dd>Not confirmed<span class="mock-followup">Follow-up: Confirm the effort estimate.</span></dd></dl>
+              <dl class="mock-row"><dt>Dates</dt><dd>Not confirmed<span class="mock-followup">Follow-up: Confirm the intended start date. Confirm the client deadline.</span></dd></dl>
+              <dl class="mock-row"><dt>Materials / approvals</dt><dd>Not confirmed<span class="mock-followup">Follow-up: Confirm required materials or approvals.</span></dd></dl>
+            </div>
+            <aside class="mock-next">
+              <h4>Next step</h4>
+              <p>Put the request on hold; confirm missing details.</p>
+              <button class="mock-button secondary" type="button" disabled>Check capacity</button>
+              <button class="mock-button hold" type="button" disabled>Prepare hold note</button>
+              <p class="mock-guidance">Draft only; it will not record a hold or replace your note.</p>
+              <label>Potential candidate<select disabled><option>Capacity not assessed</option></select></label>
+              <p class="mock-guidance">Check capacity before choosing a candidate. You can still record a hold.</p>
+              <label class="mock-checkbox"><input type="checkbox" disabled> I confirmed this candidate's schedule and dependencies allow on-time delivery.</label>
+              <label class="mock-checkbox"><input type="checkbox" disabled> Put this request on hold</label>
+              <label>Decision note / follow-up<textarea disabled>Example: Hold until the client confirms the deadline and supplies approved assets.</textarea></label>
+              <button class="mock-button mock-decision" type="button" disabled>Record decision for this session</button>
+            </aside>
+          </div>
+          <div class="mock-footer">This prototype does not save decisions, history, assignments, or client commitments after refresh.</div>
+        </section>
+      </article>
+
+      <article class="direction" data-direction="expressive" aria-labelledby="expressive-title">
+        <header class="direction-heading">
+          <div class="direction-kicker">Direction 03</div>
+          <h2 id="expressive-title">Creative and expressive</h2>
+          <p>A marine-blue mark and coral detail add character while keeping the request in focus.</p>
+        </header>
+        <section class="logo-preview" aria-label="Logo shown at current header size">
+          <h3 class="subheading">Header-size logo · 24px mark / 16px wordmark</h3>
+          <div class="sample-header">
+            <div class="sample-brand">
+              <svg class="brand-mark" viewBox="0 0 24 24" role="img" aria-label="TeamFit connected-shapes mark">
+                <rect x="1" y="1" width="22" height="22" rx="7" fill="#285e8a"/>
+                <path d="M5.2 7.2 9.5 4l4.3 3.2-4.3 3.2z" fill="#fff"/>
+                <path d="m10.5 15.1 4.3-3.2 4.3 3.2-4.3 3.2z" fill="#f3b2a1"/>
+                <circle cx="6.3" cy="16.1" r="2.1" fill="#fff"/>
+              </svg>
+              <span class="brand-name">TeamFit</span>
+            </div>
+            <span class="sample-note">Request review</span>
+          </div>
+        </section>
+        <section class="palette" aria-label="Creative and expressive color palette">
+          <h3 class="subheading">Palette</h3>
+          <div class="palette-grid">
+            <div class="swatch"><span class="swatch-chip" style="background:#285e8a"></span><span class="swatch-label"><strong>Primary action</strong><code>#285E8A</code></span></div>
+            <div class="swatch"><span class="swatch-chip" style="background:#ca6250"></span><span class="swatch-label"><strong>Accent</strong><code>#CA6250</code></span></div>
+            <div class="swatch"><span class="swatch-chip" style="background:#f2f4f0"></span><span class="swatch-label"><strong>Background</strong><code>#F2F4F0</code></span></div>
+            <div class="swatch"><span class="swatch-chip" style="background:#fff"></span><span class="swatch-label"><strong>Surface</strong><code>#FFFFFF</code></span></div>
+            <div class="swatch"><span class="swatch-chip" style="background:#1d303a"></span><span class="swatch-label"><strong>Text</strong><code>#1D303A</code></span></div>
+            <div class="swatch"><span class="swatch-chip" style="background:#d4dcd8"></span><span class="swatch-label"><strong>Border</strong><code>#D4DCD8</code></span></div>
+          </div>
+        </section>
+        <section class="status-palette" aria-label="Request status colors">
+          <h3 class="subheading">Request statuses</h3>
+          <div class="status-list">
+            <span class="status-item warning">Needs clarification<code>BG #FFF2DC · Text #68450D</code></span>
+            <span class="status-item ready">Ready for capacity check<code>BG #EAF3F7 · Text #1B5572</code></span>
+            <span class="status-item good">Potential candidates found<code>BG #EAF4ED · Text #245B43</code></span>
+            <span class="status-item muted">No potential candidate found<code>BG #F0F2F4 · Text #425567</code></span>
+          </div>
+        </section>
+        <div class="mock-label">Request review <span>Same data · Needs clarification</span></div>
+        <section class="app-frame" aria-label="Creative and expressive request review mockup">
+          <div class="app-topbar">
+            <div class="sample-brand">
+              <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="7" fill="#285e8a"/><path d="M5.2 7.2 9.5 4l4.3 3.2-4.3 3.2z" fill="#fff"/><path d="m10.5 15.1 4.3-3.2 4.3 3.2-4.3 3.2z" fill="#f3b2a1"/><circle cx="6.3" cy="16.1" r="2.1" fill="#fff"/></svg>
+              <span class="brand-name">TeamFit</span>
+            </div>
+            <span class="sample-note">Synthetic data</span>
+          </div>
+          <div class="mock-request-head"><h3 class="mock-request-title">Spring launch graphics</h3><span class="mock-current-status">Needs clarification</span></div>
+          <div class="mock-tools"><span>How review works</span><span>Demo scenarios</span></div>
+          <div class="mock-columns">
+            <div class="mock-main">
+              <h4 class="mock-section-title">What the client asked for</h4>
+              <p class="mock-description">Create campaign graphics for the spring launch.</p>
+              <div class="mock-links"><span>Review original request</span><span>Copy review summary</span></div>
+              <h4 class="mock-details-title">Request details</h4>
+              <dl class="mock-row"><dt>Required skill</dt><dd>Not confirmed<span class="mock-followup">Follow-up: Confirm the required skill.</span></dd></dl>
+              <dl class="mock-row"><dt>Effort</dt><dd>Not confirmed<span class="mock-followup">Follow-up: Confirm the effort estimate.</span></dd></dl>
+              <dl class="mock-row"><dt>Dates</dt><dd>Not confirmed<span class="mock-followup">Follow-up: Confirm the intended start date. Confirm the client deadline.</span></dd></dl>
+              <dl class="mock-row"><dt>Materials / approvals</dt><dd>Not confirmed<span class="mock-followup">Follow-up: Confirm required materials or approvals.</span></dd></dl>
+            </div>
+            <aside class="mock-next">
+              <h4>Next step</h4>
+              <p>Put the request on hold; confirm missing details.</p>
+              <button class="mock-button secondary" type="button" disabled>Check capacity</button>
+              <button class="mock-button hold" type="button" disabled>Prepare hold note</button>
+              <p class="mock-guidance">Draft only; it will not record a hold or replace your note.</p>
+              <label>Potential candidate<select disabled><option>Capacity not assessed</option></select></label>
+              <p class="mock-guidance">Check capacity before choosing a candidate. You can still record a hold.</p>
+              <label class="mock-checkbox"><input type="checkbox" disabled> I confirmed this candidate's schedule and dependencies allow on-time delivery.</label>
+              <label class="mock-checkbox"><input type="checkbox" disabled> Put this request on hold</label>
+              <label>Decision note / follow-up<textarea disabled>Example: Hold until the client confirms the deadline and supplies approved assets.</textarea></label>
+              <button class="mock-button mock-decision" type="button" disabled>Record decision for this session</button>
+            </aside>
+          </div>
+          <div class="mock-footer">This prototype does not save decisions, history, assignments, or client commitments after refresh.</div>
+        </section>
+      </article>
+    </section>
+  </main>
+  <footer>All three previews use the same synthetic request, blockers, status, and review controls.</footer>
+</body>
+</html>

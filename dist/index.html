@@ -4,66 +4,124 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="TeamFit local request review workspace.">
+  <meta name="theme-color" content="#f1f5f5">
   <title>TeamFit | Request review</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="workspace.css">
 </head>
 <body>
   <a class="skip-link" href="#request-review">Skip to request review</a>
-  <header class="topbar"><div class="brand"><span class="brand-mark">TF</span><span>TeamFit</span></div><span class="prototype-label">Local prototype / synthetic data</span></header>
-  <main id="request-review" tabindex="-1">
-    <section class="review-bar" aria-labelledby="review-title">
-      <div><p class="request-label">Current request</p><h1 id="request-title-display">Spring launch graphics</h1></div>
-      <div class="review-state"><strong id="request-status" class="status status-warning">Needs clarification</strong><div class="next-action"><span>Next action</span><strong id="next-action">Put the request on hold and follow up on the unresolved details.</strong></div></div>
+  <header class="topbar"><div class="brand"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="5" fill="var(--blue)"/><rect x="5" y="5" width="6" height="6" rx="1.5" fill="#fff"/><rect x="13" y="5" width="6" height="6" rx="1.5" fill="var(--accent)"/><rect x="5" y="13" width="6" height="6" rx="1.5" fill="#9fc6cf"/><rect x="13" y="13" width="6" height="6" rx="1.5" fill="#fff"/></svg><span>TeamFit</span></div><span class="prototype-label">Local prototype / synthetic data</span></header>
+  <main id="request-review" data-review-state="Needs clarification" tabindex="-1">
+    <section class="review-bar" aria-label="Current request status">
+      <div class="review-title">
+        <h1 id="request-title-display">Spring launch graphics</h1>
+        <p id="title-followup" class="fact-followup" hidden></p>
+      </div>
+      <strong id="request-status" class="status status-warning">Needs clarification</strong>
     </section>
 
-    <section id="first-review-guide" class="first-review-guide" aria-labelledby="first-review-heading">
-      <div class="first-review-copy"><h2 id="first-review-heading">New to TeamFit? Start with the request, not the staffing.</h2><p>Use the current synthetic example to make one manager-owned decision. This guide is optional and does not change the request.</p></div>
-      <ol class="first-review-steps"><li><strong>Review what is confirmed.</strong><span>Do not guess a deadline, materials, or effort.</span></li><li><strong>Choose the next step.</strong><span>Missing details: prepare a hold note. Confirmed details: check aggregate capacity.</span></li><li><strong>Keep the manager in control.</strong><span>Record a hold or verify schedule and dependencies before choosing a potential candidate.</span></li></ol>
-      <div class="first-review-actions"><button id="guide-load-hold" type="button" class="text-button">Try the missing-information example</button><button id="hide-first-review-guide" type="button" class="text-button">Hide guide</button></div>
-    </section>
-    <button id="show-first-review-guide" type="button" class="show-guide" hidden>Show first-review guide</button>
+    <nav class="workspace-tools" aria-label="Review tools">
+      <details id="first-review-guide" class="guide-control">
+        <summary>How review works</summary>
+        <div class="guide-content">
+          <p>Use the current synthetic example to make one manager-owned decision. This guide is optional and does not change the request.</p>
+          <ol class="first-review-steps">
+            <li><strong>Review what is confirmed.</strong><span>Do not guess a deadline, materials, or effort.</span></li>
+            <li><strong>Choose the next step.</strong><span>Missing details: prepare a hold note. Confirmed details: check aggregate capacity.</span></li>
+            <li><strong>Keep the manager in control.</strong><span>Record a hold or verify schedule and dependencies before choosing a potential candidate.</span></li>
+          </ol>
+          <button id="guide-load-hold" type="button" class="text-button">Try the missing-information example</button>
+        </div>
+      </details>
+      <details class="demo-tools">
+        <summary>Demo scenarios <span class="synthetic">Synthetic data</span></summary>
+        <div class="demo-tools-content">
+          <label>Scenario<select id="demo-scenario"><option value="">Choose a scenario</option><option value="missing">Missing information / hold</option><option value="candidate">Potential candidate</option><option value="insufficient">Insufficient capacity</option><option value="friday">Ambiguous Friday</option></select></label>
+          <button id="load-demo-scenario" type="button" class="text-button">Load scenario</button>
+        </div>
+      </details>
+    </nav>
 
     <section class="workspace-grid">
       <div class="primary-column">
-        <section class="request-summary" aria-labelledby="review-title">
-          <div class="section-heading"><div><h2 id="review-title">Request summary</h2><p id="summary-description">Create campaign graphics for the spring launch.</p></div><span class="synthetic">Synthetic example</span></div>
-          <dl class="summary-grid"><div><dt>Required skill</dt><dd id="summary-skill">Not confirmed</dd></div><div><dt>Effort</dt><dd id="summary-effort">Not confirmed</dd></div><div><dt>Dates</dt><dd id="summary-dates">Not confirmed</dd></div><div><dt>Materials</dt><dd id="summary-materials">Not confirmed</dd></div></dl>
-          <div class="summary-actions"><a id="open-source-message" class="source-link" href="#original-message">Review original request</a><button id="copy-review-summary" type="button" class="text-button">Copy review summary</button></div><p id="copy-review-status" class="copy-status" aria-live="polite"></p>
-          <details class="demo-tools"><summary>Load a synthetic demo scenario</summary><div class="demo-tools-content"><label>Scenario<select id="demo-scenario"><option value="">Choose a scenario</option><option value="missing">Missing information / hold</option><option value="candidate">Potential candidate</option><option value="insufficient">Insufficient capacity</option><option value="friday">Ambiguous Friday</option></select></label><button id="load-demo-scenario" type="button" class="text-button">Load scenario</button></div></details>
-        </section>
-
-        <section class="blockers-panel" aria-labelledby="blockers-heading">
-          <div class="section-heading"><div><h2 id="blockers-heading">What is blocking a decision?</h2><p>Do not guess missing details. Prepare a clear follow-up, then explicitly record a hold.</p></div></div>
-          <ul id="blocker-list" class="blocker-list"></ul>
-          <p id="blocker-empty" class="empty" hidden>No clarification blockers are currently identified from the manual request details.</p>
-          <div class="hold-composer">
-            <button id="prepare-hold-note" type="button">Prepare hold note</button>
-            <p>Creates an editable follow-up draft. It does not record a hold or replace your existing note.</p>
-            <section id="hold-note-draft" class="hold-note-draft" hidden aria-labelledby="hold-note-heading">
-              <div><h3 id="hold-note-heading">Hold follow-up draft</h3><p>Send the client questions below; complete the internal checks before staffing.</p></div>
-              <label>Questions for the client<textarea id="hold-client-questions" rows="5"></textarea></label>
-              <label>Internal checks<textarea id="hold-internal-checks" rows="4"></textarea></label>
-              <div class="hold-draft-actions"><button id="add-hold-draft" type="button" class="text-button">Add draft to decision note</button><span id="hold-draft-status" aria-live="polite"></span></div>
-            </section>
+        <section class="request-summary" aria-labelledby="blockers-heading">
+          <h2 id="blockers-heading">What the client asked for</h2>
+          <p id="summary-description" class="work-description">Create campaign graphics for the spring launch.</p>
+          <p id="description-followup" class="fact-followup" hidden></p>
+          <div class="summary-actions">
+            <a id="open-source-message" class="source-link" href="#original-message">Review original request</a>
+            <button id="copy-review-summary" type="button" class="text-button">Copy review summary</button>
           </div>
+          <p id="copy-review-status" class="copy-status" aria-live="polite"></p>
         </section>
 
-      </div>
-
-      <aside class="side-column">
-        <section class="decision" aria-labelledby="decision-heading">
-          <h2 id="decision-heading">Record next step</h2>
-          <p class="hint">A hold can be recorded without an estimate or deadline. Candidate selection remains unavailable until a current capacity check is complete.</p>
-          <form id="review-form">
-            <label>Potential candidate<select id="candidate" disabled aria-describedby="candidate-guidance"><option value="">Capacity not assessed</option></select></label><p id="candidate-guidance" class="field-guidance">Run the capacity check before choosing a potential candidate.</p>
-            <label class="commitment-review"><input id="confirm-schedule" type="checkbox" disabled> <span>I checked this candidate's schedule and dependencies and confirmed that the required work can be completed before the deadline.</span></label>
-            <label class="hold-label"><input id="hold" type="checkbox"> Put this request on hold</label>
-            <label>Decision note / follow-up<textarea id="decision-note" required placeholder="Example: Hold until the client confirms the deadline and supplies approved assets."></textarea></label>
-            <button type="submit">Record decision for this session</button>
-            <p id="decision-message" class="decision-message" aria-live="polite"></p>
-          </form>
-          <p class="session-note">This prototype does not save decisions, history, assignments, or client commitments after refresh.</p>
+        <section class="request-facts" aria-labelledby="request-facts-heading">
+          <h2 id="request-facts-heading">Request details</h2>
+          <dl class="summary-grid">
+            <div><dt>Required skill</dt><dd><span id="summary-skill">Not confirmed</span><span id="skill-followup" class="fact-followup" hidden></span></dd></div>
+            <div><dt>Effort</dt><dd><span id="summary-effort">Not confirmed</span><span id="effort-followup" class="fact-followup" hidden></span></dd></div>
+            <div><dt>Dates</dt><dd><span id="summary-dates">Not confirmed</span><span id="dates-followup" class="fact-followup" hidden></span></dd></div>
+            <div><dt>Materials / approvals</dt><dd><span id="summary-materials">Not confirmed</span><span id="materials-followup" class="fact-followup" hidden></span></dd></div>
+          </dl>
         </section>
+
+        <aside class="side-column">
+          <section class="decision" aria-labelledby="decision-heading">
+            <h2 id="decision-heading">Next step</h2>
+            <p id="next-action" class="next-action">Put the request on hold and follow up on the unresolved details.</p>
+            <button id="check-capacity" type="button">Check capacity</button>
+            <div class="hold-composer">
+              <button id="prepare-hold-note" type="button" class="text-button">Prepare hold note</button>
+              <p>Draft only; it will not record a hold or replace your note.</p>
+              <section id="hold-note-draft" class="hold-note-draft" hidden aria-labelledby="hold-note-heading">
+                <div><h3 id="hold-note-heading">Hold follow-up draft</h3><p>Send the client questions below; complete the internal checks before staffing.</p></div>
+                <label>Questions for the client<textarea id="hold-client-questions" rows="5"></textarea></label>
+                <label>Internal checks<textarea id="hold-internal-checks" rows="4"></textarea></label>
+                <div class="hold-draft-actions"><button id="add-hold-draft" type="button" class="text-button">Add draft to decision note</button><span id="hold-draft-status" aria-live="polite"></span></div>
+              </section>
+            </div>
+            <form id="review-form">
+              <label>Potential candidate<select id="candidate" disabled aria-describedby="candidate-guidance"><option value="">Capacity not assessed</option></select></label>
+              <p id="candidate-guidance" class="field-guidance">Run the capacity check before choosing a potential candidate.</p>
+              <label class="commitment-review"><input id="confirm-schedule" type="checkbox" disabled> <span>I confirmed this candidate's schedule and dependencies allow on-time delivery.</span></label>
+              <label class="hold-label"><input id="hold" type="checkbox"> Put this request on hold</label>
+              <label>Decision note / follow-up<textarea id="decision-note" required placeholder="Example: Hold until the client confirms the deadline and supplies approved assets."></textarea></label>
+              <button type="submit">Record decision for this session</button>
+              <p id="decision-message" class="decision-message" aria-live="polite"></p>
+            </form>
+            <p class="session-note">This prototype does not save decisions, history, assignments, or client commitments after refresh.</p>
+          </section>
+        </aside>
+
+        <details id="request-editor" class="request-editor">
+          <summary>Edit request details</summary>
+          <div class="request-editor-content">
+            <p class="hint">Use confirmed information only. Unknown fields can remain blank while you record a hold.</p>
+            <label>Request title<input id="request-title" value="Spring launch graphics"></label>
+            <label>What work is requested?<textarea id="description" required>Create campaign graphics for the spring launch.</textarea></label>
+            <div class="field-grid">
+              <label>Required skill<input id="skill" placeholder="Confirm with client"></label>
+              <label>Estimated hours<input id="hours" type="number" min="1" placeholder="Confirm first"></label>
+              <label>Confirm estimated hours<input id="confirm-hours" type="number" min="1" placeholder="Enter the same estimate"></label>
+              <label>Start date<input id="start-date" type="date"></label>
+              <label>Client deadline<input id="deadline" type="date"></label>
+            </div>
+            <label>Required materials or approvals<textarea id="materials" placeholder="For example: approved copy, source images, final approver"></textarea></label>
+          </div>
+        </details>
+
+        <section id="staffing-results" class="results" aria-live="polite"><h2>Capacity has not been assessed</h2><p>Potential candidates appear here only after the manager confirms request inputs and runs the aggregate capacity check.</p></section>
+
+        <details class="secondary-details">
+          <summary>Capacity inputs and workload assumptions</summary>
+          <div class="secondary-details-content"><p class="hint">All team data below is synthetic. Committed work is unfinished work due within the selected dates and is subtracted once from aggregate capacity.</p>
+          <div class="table-wrap"><table><thead><tr><th>Team member</th><th>Skills</th><th>Daily capacity</th><th>Committed work within selected dates<br><small id="selected-range">Select request dates</small></th><th>Last availability confirmation</th></tr></thead><tbody id="team-body"></tbody></table></div>
+          <label class="commitment-review"><input id="confirm-commitments" type="checkbox"> <span>I reviewed committed work for <strong id="review-range">the selected date range</strong>.</span></label>
+          <p class="hint">Confirmation must be within 14 days before the request start date. This calculation does not check daily schedules, leave, time blocks, holidays, or dependencies.</p></div>
+        </details>
 
         <details id="original-message" class="source-details">
           <summary>Original request and AI review</summary>
@@ -72,36 +130,8 @@
           <button id="interpret-button" type="button">Interpret message</button><p id="interpret-status" class="decision-message" aria-live="polite"></p>
           <section id="ai-draft" class="ai-draft" hidden><span class="overline">AI-generated draft / manager review required</span><h3>Original request</h3><pre id="original-request"></pre><div id="draft-facts"></div><label class="commitment-review"><input id="approve-ai-draft" type="checkbox"> <span>I reviewed the selected supported facts and approve copying them to the manual form.</span></label><label class="commitment-review"><input id="replace-description" type="checkbox"> <span>Replace the current work description if it already contains text.</span></label><button id="copy-ai-draft" type="button" disabled>Copy selected facts to request details</button><p id="copy-status" class="decision-message" aria-live="polite"></p></section>
         </details>
-      </aside>
-    </section>
-
-    <details id="request-editor" class="request-editor">
-      <summary>Request details and capacity check</summary>
-      <div class="request-editor-content">
-        <p class="hint">Use confirmed information only. Unknown fields can remain blank while you record a hold.</p>
-        <label>Request title<input id="request-title" value="Spring launch graphics"></label>
-        <label>What work is requested?<textarea id="description" required>Create campaign graphics for the spring launch.</textarea></label>
-        <div class="field-grid">
-          <label>Required skill<input id="skill" placeholder="Confirm with client"></label>
-          <label>Estimated hours<input id="hours" type="number" min="1" placeholder="Confirm first"></label>
-          <label>Confirm estimated hours<input id="confirm-hours" type="number" min="1" placeholder="Enter the same estimate"></label>
-          <label>Start date<input id="start-date" type="date"></label>
-          <label>Client deadline<input id="deadline" type="date"></label>
-        </div>
-        <label>Required materials or approvals<textarea id="materials" placeholder="For example: approved copy, source images, final approver"></textarea></label>
-        <div class="action-row"><button id="check-capacity" type="button">Check aggregate capacity</button><span>Use this only after requirements, estimate, and dates are confirmed.</span></div>
       </div>
-    </details>
-
-    <section id="staffing-results" class="results" aria-live="polite"><h2>Capacity has not been assessed</h2><p>Potential candidates appear here only after the manager confirms request inputs and runs the aggregate capacity check.</p></section>
-
-    <details class="secondary-details">
-      <summary>Capacity inputs and workload assumptions</summary>
-      <div class="secondary-details-content"><p class="hint">All team data below is synthetic. Committed work is unfinished work due within the selected dates and is subtracted once from aggregate capacity.</p>
-      <div class="table-wrap"><table><thead><tr><th>Team member</th><th>Skills</th><th>Daily capacity</th><th>Committed work within selected dates<br><small id="selected-range">Select request dates</small></th><th>Last availability confirmation</th></tr></thead><tbody id="team-body"></tbody></table></div>
-      <label class="commitment-review"><input id="confirm-commitments" type="checkbox"> <span>I reviewed committed work for <strong id="review-range">the selected date range</strong>.</span></label>
-      <p class="hint">Confirmation must be within 14 days before the request start date. This calculation does not check daily schedules, leave, time blocks, holidays, or dependencies.</p></div>
-    </details>
+    </section>
   </main>
   <footer>TeamFit prototype / synthetic data / rule-based aggregate capacity with optional AI interpretation</footer>
   <script src="logic.js"></script><script src="ai-review.js"></script><script src="decision.js"></script><script src="review.js"></script><script src="hold-note.js"></script><script src="app.js"></script>

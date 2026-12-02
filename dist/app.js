@@ -31,7 +31,7 @@
   function resetScheduleConfirmation() { scheduleConfirmationState.reset(); $('#confirm-schedule').checked = false; }
   function updateScheduleConfirmation() { const confirmation = $('#confirm-schedule'); confirmation.disabled = !hasCurrentCapacityCheck || !$('#candidate').value || $('#hold').checked; if (confirmation.disabled) resetScheduleConfirmation(); }
 
-  function refreshRequestSummary() {
+  function refreshRequestSummary(blockers) {
     const request = currentReview();
     const matchingEffort = request.estimatedHours && request.confirmedHours && Number(request.estimatedHours) === Number(request.confirmedHours);
     $('#summary-description').textContent = request.description || 'No work description confirmed.';
@@ -39,17 +39,29 @@
     $('#summary-effort').textContent = matchingEffort ? `${request.estimatedHours} hours confirmed` : 'Not confirmed';
     $('#summary-dates').textContent = request.startDate && request.deadline ? `${request.startDate} to ${request.deadline}` : 'Not confirmed';
     $('#summary-materials').textContent = request.materials || 'Not confirmed';
+    const followups = [
+      ['#title-followup', ['Add a request title.']],
+      ['#description-followup', ['Confirm the work requested.']],
+      ['#skill-followup', ['Confirm the required skill.']],
+      ['#effort-followup', ['Confirm the effort estimate.']],
+      ['#dates-followup', ['Confirm the intended start date.', 'Confirm the client deadline.']],
+      ['#materials-followup', ['Confirm required materials or approvals.']]
+    ];
+    followups.forEach(([selector, messages]) => {
+      const element = $(selector), unresolved = messages.filter((message) => blockers.includes(message));
+      element.textContent = unresolved.length ? `Follow-up: ${unresolved.join(' ')}` : '';
+      element.hidden = unresolved.length === 0;
+    });
   }
 
   function refreshWorkspace() {
     const state = deriveReviewState(currentReview());
+    $('#request-review').dataset.reviewState = state.status;
     $('#request-title-display').textContent = currentReview().title || 'Untitled client request';
     $('#request-status').textContent = state.status;
     $('#request-status').className = `status ${state.status === 'Needs clarification' ? 'status-warning' : state.status === 'Ready for capacity check' ? 'status-ready' : state.status === 'Potential candidates found' ? 'status-candidate' : 'status-muted'}`;
     $('#next-action').textContent = state.nextAction;
-    const list = $('#blocker-list'); list.innerHTML = state.blockers.map((blocker) => `<li>${esc(blocker)}</li>`).join('');
-    $('#blocker-empty').hidden = Boolean(state.blockers.length);
-    refreshRequestSummary();
+    refreshRequestSummary(state.blockers);
   }
 
   function prepareHoldNote() {
@@ -91,17 +103,14 @@
     renderTeam(); $('#description').value = values.description; $('#skill').value = values.skill; $('#hours').value = values.hours; $('#confirm-hours').value = values.hours; $('#start-date').value = values.startDate; $('#deadline').value = values.deadline; $('#materials').value = values.materials; $('#client-request').value = values.source; $('#decision-note').value = ''; $('#hold').checked = false; commitmentConfirmation.checked = false; updateRangeLabels(); invalidateCapacityAssessment('Synthetic scenario loaded. Review the displayed inputs before checking capacity or recording a hold.');
     if (scenario === 'candidate' || scenario === 'insufficient') { commitmentConfirmation.checked = true; confirmedRangeKey = rangeKey(); }
     $('#request-editor').open = true;
-  }
-
-  function setFirstReviewGuide(visible) {
-    $('#first-review-guide').hidden = !visible;
-    $('#show-first-review-guide').hidden = visible;
+    $('#demo-scenario').closest('details').open = false;
+    window.scrollTo(0, 0);
   }
 
   function renderDecisionState() {
     const candidate = $('#candidate'), guidance = $('#candidate-guidance'), qualified = latestResults.filter((item) => item.status === 'qualified');
     resetScheduleConfirmation();
-    if (!hasCurrentCapacityCheck) { candidate.disabled = true; candidate.innerHTML = '<option value="">Capacity not assessed</option>'; guidance.textContent = 'Run the capacity check before choosing a potential candidate. You can still record a hold.'; updateScheduleConfirmation(); return; }
+    if (!hasCurrentCapacityCheck) { candidate.disabled = true; candidate.innerHTML = '<option value="">Capacity not assessed</option>'; guidance.textContent = 'Check capacity before choosing a candidate. You can still record a hold.'; updateScheduleConfirmation(); return; }
     candidate.disabled = !qualified.length;
     candidate.innerHTML = qualified.length ? `<option value="">Choose a potential candidate</option>${qualified.map((item) => `<option value="${item.id}">${esc(item.name)} - ${item.confirmedCapacity} estimated hours</option>`).join('')}` : '<option value="">No potential candidate meets aggregate criteria</option>';
     guidance.textContent = qualified.length ? 'Selecting a candidate records manager follow-up only. Confirm schedule and dependencies before saving.' : 'No potential candidate met the aggregate criteria. You can revise details or record a hold.';
@@ -147,7 +156,7 @@
   $('#copy-ai-draft').addEventListener('click', () => { const result = TeamFitReview.copySelectedFacts({ draft: activeDraft || {}, selectedFacts: [...$('#draft-facts').querySelectorAll('input[type="checkbox"][data-kind]:checked')].map((input) => ({ kind: input.dataset.kind, index: Number(input.dataset.index) })), existingDescription: $('#description').value, allowReplace: $('#replace-description').checked, approved: Boolean(activeDraft && review.isApproved($('#client-request').value.trim())) }); $('#copy-status').textContent = result.message; $('#copy-status').classList.toggle('error-message', !result.changed); if (!result.changed) return; $('#description').value = result.description; invalidateCapacityAssessment(); if (result.deadline) { $('#deadline').value = result.deadline; $('#deadline').dispatchEvent(new Event('change')); } });
 
   $('#prepare-hold-note').addEventListener('click', prepareHoldNote); $('#add-hold-draft').addEventListener('click', addHoldDraftToNote); $('#copy-review-summary').addEventListener('click', copyReviewSummary); $('#load-demo-scenario').addEventListener('click', loadDemoScenario);
-  $('#guide-load-hold').addEventListener('click', () => { $('#demo-scenario').value = 'missing'; loadDemoScenario(); $('#blockers-heading').scrollIntoView({ behavior: 'smooth', block: 'start' }); }); $('#hide-first-review-guide').addEventListener('click', () => setFirstReviewGuide(false)); $('#show-first-review-guide').addEventListener('click', () => setFirstReviewGuide(true));
+  $('#guide-load-hold').addEventListener('click', () => { $('#demo-scenario').value = 'missing'; loadDemoScenario(); $('#first-review-guide').open = false; });
   $('#open-source-message').addEventListener('click', (event) => { event.preventDefault(); const source = $('#original-message'); source.open = true; source.scrollIntoView({ behavior: 'smooth', block: 'start' }); requestAnimationFrame(() => source.querySelector('summary').focus({ preventScroll: true })); });
   $('#decision-note').addEventListener('input', clearDecisionMessage); $('#hold').addEventListener('change', () => { resetScheduleConfirmation(); updateScheduleConfirmation(); clearDecisionMessage(); }); $('#candidate').addEventListener('change', () => { resetScheduleConfirmation(); updateScheduleConfirmation(); clearDecisionMessage(); }); $('#confirm-schedule').addEventListener('change', () => { scheduleConfirmationState.set($('#confirm-schedule').checked); clearDecisionMessage(); });
   [$('#request-title'), $('#description'), $('#skill'), $('#hours'), $('#confirm-hours'), $('#materials')].forEach((field) => field.addEventListener('input', () => invalidateCapacityAssessment()));

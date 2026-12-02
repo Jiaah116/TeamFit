@@ -9,7 +9,7 @@
     if (!estimatedHours || !confirmedHours || Number(estimatedHours) !== Number(confirmedHours)) blockers.push('Confirm the effort estimate.');
     if (!String(startDate || '').trim()) blockers.push('Confirm the intended start date.');
 
-    if (blockers.length) return { status: 'Needs clarification', nextAction: 'Put the request on hold and follow up on the unresolved details.', blockers };
+    if (blockers.length) return { status: 'Needs clarification', nextAction: 'Put the request on hold; confirm missing details.', blockers };
     if (!hasCurrentCapacityCheck) return { status: 'Ready for capacity check', nextAction: 'Review committed work for the selected dates, then check aggregate capacity.', blockers };
     if (qualifiedCount) return { status: 'Potential candidates found', nextAction: 'Review a candidate schedule and dependencies before recording a selection.', blockers };
     return { status: 'No potential candidate found', nextAction: 'Record a hold or revise the request details before checking again.', blockers };
