@@ -45,8 +45,19 @@ The retest date and task-completion time were not recorded. This is positive usa
 
 **Next stronger test:** Give the updated prototype to one participant without explaining the workflow. Record whether they can state the difference between a hold and a potential candidate, select an appropriate next step, and say whether the guide was helpful.
 
+## Post-Phase-2 follow-up interviews
+
+After Phase 2 and before the final presentation, the team interviewed the same three managers again. The exact interview date was not recorded. This feedback informed the final interface direction and the next integration constraint to test.
+
+| Follow-up finding | Design or product implication |
+| --- | --- |
+| The managers said that a familiar, work-oriented interface similar to LinkedIn or Slack would make TeamFit easier to approach. | The final UI direction drew inspiration from the structured, recognizable patterns of LinkedIn and Slack while keeping TeamFit's own review workflow and synthetic-demo labels clear. |
+| All three managers liked the idea of connecting TeamFit with Slack. | The prototype includes a bounded, read-only Slack request import and a clearly labeled simulated Slack walkthrough for the public demo. |
+| The managers were concerned that a request could be missed if the sender forgets to add the `#TeamFit` tag. | The current Slack import deliberately reads only `#TeamFit`-tagged messages. Reducing missed requests without over-collecting unrelated channel messages is a next constraint to solve and test; it is not implemented in this prototype. |
+
 ## Evidence limitations
 
 - The test dates were recorded as November 10 for the IT manager and November 11 for the other two participants; no year was provided.
+- The post-Phase-2 follow-up interview date, exact prompts, and verbatim responses were not recorded.
 - Participant names, exact requests, workload data, task order, and a pre-set detail checklist were not recorded.
 - The participants' positive reactions do not establish buyer approval, budget ownership, procurement fit, or real-world effectiveness.

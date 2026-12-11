@@ -22,12 +22,16 @@ The source records are [Stakeholder Findings](stakeholder-findings.md) and the [
 | TeamFit can help a manager reach a next step more quickly than an unstructured manual review. | The three exploratory comparisons reported 216/75, 197/88, and 230/83 seconds for manual/TeamFit review. | This is directional evidence only; it is not a generalizable speed or ROI claim. |
 | The workflow should be understandable to a first-time manager. | The HR manager initially needed time to understand the workflow. | The initial explanation and onboarding needed improvement. |
 | Messaging-platform fit matters to potential users. | The project manager requested Microsoft Teams or Slack; the IT manager questioned how real workload data would be maintained. | Slack/Teams interest is an adoption signal, not evidence that a full integration is ready or desired by a broader market. |
+| A familiar, work-oriented interface can make TeamFit easier to approach. | In post-Phase-2 follow-up interviews, the same three managers said an interface inspired by LinkedIn or Slack would feel more familiar. | The final UI direction used familiar workplace-product patterns, without representing TeamFit as LinkedIn or Slack. |
+| Slack intake must not silently miss requests. | All three managers liked the Slack connection idea but worried that a sender might omit the required `#TeamFit` tag. | The tag-only intake rule is a deliberate current safeguard; a future test should evaluate a low-noise alternative that does not collect unrelated channel messages. |
 
 ## Change made from the test
 
 The team added an optional first-review guide that explains when to prepare a hold, when to check capacity, and why a potential candidate is not an assignment. It also added a direct path to the synthetic missing-information example.
 
 The HR manager who raised the clarity concern viewed the updated version and reported understanding the hold-versus-capacity decision and the manager's final responsibility. The retest date and task-completion time were not recorded.
+
+The same three managers were interviewed after Phase 2 and before the final presentation. Their comments informed the final LinkedIn/Slack-inspired UI direction and the identified next constraint for Slack intake. The exact date, prompts, and verbatim responses were not recorded; see [Stakeholder Findings](stakeholder-findings.md#post-phase-2-follow-up-interviews).
 
 ## Limits and next test
 
