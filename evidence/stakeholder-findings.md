@@ -20,7 +20,7 @@ The participants reported manual/TeamFit times of 216/75 seconds, 197/88 seconds
 
 1. **Keep human authorization.** Feedback supported TeamFit's current design: AI can organize request details, but a manager verifies information and owns the action.
 2. **Prioritize workflow clarity.** Implemented the feedback-led update described below. Retest it with a participant using the product without help.
-3. **Test integrations before promising adoption.** Microsoft Teams/Slack fit and real workload-data access are adoption hypotheses, not implemented features. A bounded pilot should test whether a manager can keep workload inputs current and whether the tool fits an existing communication workflow.
+3. **Test integrations before promising adoption.** Microsoft Teams integration and real workload-data access remain adoption hypotheses. TeamFit now includes a bounded, read-only Slack request import, but it has not been evaluated in a real workspace or connected to real workload data. A bounded pilot should test whether a manager can keep workload inputs current and whether the tool fits an existing communication workflow.
 
 ## Feedback-led update implemented
 

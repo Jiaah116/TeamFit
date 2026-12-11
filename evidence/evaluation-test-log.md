@@ -1,5 +1,7 @@
 # TeamFit Evaluation Test Log
 
+**Clarification:** “Pending” in the HOLD-01 row refers only to a manual baseline for that specific scenario. It does not replace the three exploratory manual-vs-TeamFit comparisons recorded below.
+
 | Input | Expected result | Observed result | Baseline result | Business consequence | Revision |
 | --- | --- | --- | --- | --- | --- |
 | **HOLD-01 — Spring launch graphics.** Synthetic request with an unconfirmed deadline and unconfirmed availability of approved copy and product photos. | Flag the deadline and materials as unconfirmed. Keep candidate selection unavailable and allow the manager to record a hold with a follow-up note. | TeamFit marked the deadline and materials as unconfirmed. The hold draft asked about both. Candidate selection remained unavailable. After the manager added the draft and recorded the hold, TeamFit confirmed the hold for the current session. | Pending. Manual review has not yet been run. | Treating the deadline or materials as confirmed could lead to an assignment or a client commitment before the team knows whether it can deliver. | No code changes were made during this test. |
@@ -49,7 +51,7 @@ The original failed preset result and manual adjustment above are preserved. The
 
 ### Final browser recheck
 
-The final recheck below preserves the earlier failed runs and screenshot evidence. The manual baseline remains pending because no baseline feedback was provided.
+The final recheck below preserves the earlier failed runs and screenshot evidence. A manual baseline for the specific HOLD-01 scenario remains pending; this does not replace the three exploratory manual-vs-TeamFit comparisons recorded above.
 
 | Check | Result | Observation | Screenshot evidence |
 | --- | --- | --- | --- |

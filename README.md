@@ -119,6 +119,8 @@ Workload-store tests verify per-review copies, scenario isolation, and unchanged
 
 ### Verified
 
+- **Latest offline verification (2026-12-11):** `node --test test\logic.test.js test\ai.test.js test\decision.test.js test\review.test.js test\hold-note.test.js test\slack.test.js test\workload.test.js` — 40 tests passed.
+
 - **Automated:** `node --test test\logic.test.js test\ai.test.js test\decision.test.js test\review.test.js test\hold-note.test.js` — 32 tests passed.
 - **Browser scenarios:** Missing information preserved its blockers and recorded a session-only hold; Potential candidate produced an available candidate after capacity check; Insufficient capacity produced no candidate; Ambiguous Friday remained unresolved without inferring a date.
 - **Home navigation:** Root opened Home first. **Start review** and the current request’s **Review request** action opened Spring launch graphics. The fixed greeting, current date, short deadline reason, and two demo updates were visible.

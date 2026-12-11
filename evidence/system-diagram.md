@@ -3,6 +3,11 @@
 ```mermaid
 flowchart TD
     A[Client request text or manager manual entry] --> B[Request Review workspace]
+    SL[Configured public Slack channel] --> LM[Manager selects Load tagged requests]
+    LM --> LS[TeamFit server reads recent #TeamFit-tagged request messages]
+    LS --> SX[Slack API using a server-side bot token]
+    SX --> LR[Message text, sender ID, timestamp, and channel held in page memory]
+    LR --> B
     B --> C{Interpret request?}
     C -- No --> D[Manager reviews manual request details]
     C -- Yes, optional --> E[POST /api/interpret-request to TeamFit server]
@@ -41,3 +46,5 @@ TeamFit can identify potential candidates from rule-based aggregate capacity, bu
 ## Data boundary
 
 OpenAI interpretation is optional. When the manager chooses it, TeamFit sends only the pasted client request text plus fixed extraction instructions and a schema. The server keeps the API key server-side. Team data and capacity information remain local and are not sent to OpenAI.
+
+Live Slack import is also optional and requires an explicit manager action. The server uses its environment-held bot token to read only recent `#TeamFit`-tagged messages from one configured public channel, then returns only message text, sender ID, timestamp, and channel to the browser. It does not return the token or persist messages. A Slack message is source context only: it does not confirm effort, skills, dates, or materials. The public-demo Slack walkthrough is simulated; its team and workload values remain synthetic.
