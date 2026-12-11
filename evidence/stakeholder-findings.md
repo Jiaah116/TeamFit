@@ -6,7 +6,7 @@ Three managers completed an exploratory comparison between a manual request revi
 
 ## Participant profile
 
-All three participants had approximately 5–8 years of professional experience, held lead or managerial responsibilities for teams of approximately 5–15 people, and used similar workplace tools in their jobs. Each described occasionally having difficulty identifying a suitable candidate for work because relevant information was scattered or cluttered across existing sources. This shared problem context is why the feedback is relevant to TeamFit; it is not a representative sample of all managers.
+All three participants had approximately 5–8 years of professional experience, held lead or managerial responsibilities, and directly led or coordinated approximately 5–15 people within groups that could be larger. They used similar workplace tools in their jobs. Each described occasionally having difficulty identifying a suitable candidate for work because relevant information was scattered or cluttered across existing sources. This shared problem context is why the feedback is relevant to TeamFit; it is not a representative sample of all managers.
 
 ## Findings
 

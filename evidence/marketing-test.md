@@ -10,7 +10,7 @@ TeamFit is not presented as an automatic assignment tool, a client-approval syst
 
 ## Method and source records
 
-Three managers completed an exploratory manual-review versus TeamFit comparison. Participants are anonymized by role and approximate team size. All three had approximately 5–8 years of professional experience, held lead or managerial responsibilities for teams of approximately 5–15 people, used similar workplace tools, and described occasionally struggling to identify a suitable candidate because relevant information was scattered or cluttered. The team recorded elapsed times and paraphrased feedback, then used the feedback to revise the prototype.
+Three managers completed an exploratory manual-review versus TeamFit comparison. Participants are anonymized by role and approximate team size. All three had approximately 5–8 years of professional experience, held lead or managerial responsibilities, directly led or coordinated approximately 5–15 people within groups that could be larger, used similar workplace tools, and described occasionally struggling to identify a suitable candidate because relevant information was scattered or cluttered. The team recorded elapsed times and paraphrased feedback, then used the feedback to revise the prototype.
 
 The source records are [Stakeholder Findings](stakeholder-findings.md) and the [Evaluation Test Log](evaluation-test-log.md#manual-baseline-comparison-and-participant-findings). The comparison was not a controlled marketing experiment: it did not record a standardized request, task order, or predefined message-comprehension score.
 
