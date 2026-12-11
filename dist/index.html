@@ -3,24 +3,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TeamFit local request review workspace.">
+  <meta name="description" content="TeamFit helps agency managers see what needs attention before committing to client work.">
   <meta name="theme-color" content="#f1f5f5">
-  <title>TeamFit | Request review</title>
+  <title>TeamFit | Welcome</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="workspace.css">
 </head>
-<body>
-  <a class="skip-link" href="#request-review">Skip to request review</a>
-  <header class="topbar"><div class="brand"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="5" fill="var(--blue)"/><rect x="5" y="5" width="6" height="6" rx="1.5" fill="#fff"/><rect x="13" y="5" width="6" height="6" rx="1.5" fill="var(--accent)"/><rect x="5" y="13" width="6" height="6" rx="1.5" fill="#9fc6cf"/><rect x="13" y="13" width="6" height="6" rx="1.5" fill="#fff"/></svg><span>TeamFit</span></div><span class="prototype-label">Local prototype / synthetic data</span></header>
-  <main id="request-review" data-review-state="Needs clarification" tabindex="-1">
+<body class="home-view">
+  <main id="sign-in" class="sign-in-view" hidden aria-labelledby="sign-in-heading">
+    <section class="sign-in-card">
+      <div class="sign-in-brand"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="5" fill="var(--blue)"/><rect x="5" y="5" width="6" height="6" rx="1.5" fill="#fff"/><rect x="13" y="5" width="6" height="6" rx="1.5" fill="var(--accent)"/><rect x="5" y="13" width="6" height="6" rx="1.5" fill="#9fc6cf"/><rect x="13" y="13" width="6" height="6" rx="1.5" fill="#fff"/></svg><span>TeamFit</span></div>
+      <h1 id="sign-in-heading">Welcome to TeamFit</h1>
+      <p>Review incoming client requests before committing to new work.</p>
+      <button id="demo-sign-in" class="sign-in-action" type="button">Open manager workspace</button>
+      <p class="sign-in-note">You’ll enter as Jiah Teranishi using demo data.</p>
+    </section>
+  </main>
+  <a id="skip-link" class="skip-link" href="#home">Skip to Home</a>
+  <aside id="app-sidebar" class="app-sidebar" aria-label="Primary navigation">
+    <div>
+      <a class="sidebar-brand" href="#home" aria-label="TeamFit requests to review"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="5" fill="var(--blue)"/><rect x="5" y="5" width="6" height="6" rx="1.5" fill="#fff"/><rect x="13" y="5" width="6" height="6" rx="1.5" fill="var(--accent)"/><rect x="5" y="13" width="6" height="6" rx="1.5" fill="#9fc6cf"/><rect x="13" y="13" width="6" height="6" rx="1.5" fill="#fff"/></svg><span>TeamFit</span></a>
+      <nav class="sidebar-nav" aria-label="Workspace">
+        <a id="nav-requests" class="sidebar-link" href="#home"><span>Requests to review</span><strong id="sidebar-attention-count" aria-label="1 request needing attention">1</strong></a>
+        <a id="nav-slack" class="sidebar-link" href="#slack-requests">Slack requests</a>
+        <a id="nav-activity" class="sidebar-link" href="#recent-activity">Recent activity</a>
+      </nav>
+    </div>
+    <div class="sidebar-user" aria-label="Demo manager identity"><span class="avatar" aria-hidden="true">JT</span><span><strong>Jiah Teranishi</strong><small>Manager</small></span></div>
+  </aside>
+  <div id="compact-nav" class="compact-nav"><a class="sidebar-brand" href="#home"><span>TeamFit</span></a><details><summary>Menu</summary><nav aria-label="Workspace"><a href="#home">Requests to review</a><a href="#slack-requests">Slack requests</a><a href="#recent-activity">Recent activity</a></nav></details></div>
+  <main id="home" class="home-main" tabindex="-1">
+    <header class="workspace-header">
+      <div>
+        <h1 id="home-title">Requests to review</h1>
+        <p>See what needs clarification or capacity review before you commit to client work.</p>
+      </div>
+      <time id="home-date" class="home-date"></time>
+    </header>
+    <div class="workspace-layout">
+      <section class="request-list-panel" aria-labelledby="attention-heading">
+        <div id="attention-heading-row" class="list-heading">
+          <h2 id="attention-heading">Needs your attention</h2>
+          <span id="attention-count" class="attention-count">1 request</span>
+        </div>
+        <ul id="attention-list" class="attention-list" aria-live="polite">
+          <li class="attention-row">
+            <div class="attention-copy">
+              <div class="attention-title">
+                <h3 id="home-request-title">Spring launch graphics</h3>
+                <span id="home-request-status" class="status status-warning">Needs clarification</span>
+              </div>
+              <p id="home-request-reason" class="attention-reason">Client deadline still unconfirmed.</p>
+            </div>
+            <a id="home-review-link" class="home-review-link" href="#request-review" data-request-id="spring-launch-graphics" aria-label="Review request: Spring launch graphics">Review request</a>
+          </li>
+        </ul>
+        <p id="attention-empty" class="home-empty" hidden>No requests need your attention. Your next client decision can start when a request arrives.</p>
+
+        <section id="slack-requests" class="slack-live-section" aria-labelledby="slack-live-heading">
+          <div class="home-section-heading">
+            <h2 id="slack-live-heading">Slack requests</h2>
+            <span id="slack-live-label" class="slack-live-label">Disconnected</span>
+          </div>
+          <p class="slack-live-copy">Add #TeamFit to a Slack message to make it available for review.</p>
+          <button id="slack-live-load" class="slack-live-load" type="button">Load tagged requests</button>
+          <p id="slack-live-status" class="slack-live-status" role="status" aria-live="polite">Not connected. Configure SLACK_BOT_TOKEN and SLACK_REQUEST_CHANNEL on the server.</p>
+          <ol id="slack-live-messages" class="slack-live-list" aria-label="Recent Slack messages" hidden></ol>
+        </section>
+      </section>
+      <aside class="workspace-secondary">
+        <section id="recent-activity" class="activity-section" aria-labelledby="activity-heading">
+          <div class="home-section-heading">
+            <h2 id="activity-heading">Recent activity</h2>
+            <span class="demo-badge">Demo activity</span>
+          </div>
+          <ol id="sample-activity-list" class="sample-activity-list" aria-label="Synthetic sample activity"></ol>
+          <p id="sample-activity-empty" class="home-empty" hidden>No sample updates are available.</p>
+        </section>
+        <section class="slack-demo-launcher" aria-label="Optional demo scenarios">
+          <details id="slack-demo">
+            <summary class="slack-demo-toggle">Try demo scenarios <span class="slack-demo-label">Synthetic</span></summary>
+            <div class="slack-demo-content">
+              <ol class="slack-demo-steps">
+                <li class="slack-demo-step">
+                  <h3>Missing information</h3>
+                  <div class="slack-demo-message">
+                    <span class="slack-demo-message-type">Simulated Slack message</span>
+                    <blockquote id="slack-demo-message-text"></blockquote>
+                    <p class="slack-demo-message-byline"><span id="slack-demo-sender"></span><time id="slack-demo-message-time"></time></p>
+                  </div>
+                  <button id="slack-demo-open-missing" class="slack-demo-action" type="button">Review missing-information request</button>
+                </li>
+                <li class="slack-demo-step">
+                  <h3>Potential candidate</h3>
+                  <p>See Maya’s result in a separate synthetic capacity scenario.</p>
+                  <button id="slack-demo-open-candidate" class="slack-demo-action" type="button">Open candidate scenario</button>
+                </li>
+              </ol>
+            </div>
+          </details>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <main id="request-review" data-review-state="Needs clarification" tabindex="-1" hidden>
     <section class="review-bar" aria-label="Current request status">
       <div class="review-title">
+        <a id="home-link" class="topbar-home-link" href="#home" hidden>← Back to requests</a>
         <h1 id="request-title-display">Spring launch graphics</h1>
         <p id="title-followup" class="fact-followup" hidden></p>
       </div>
       <strong id="request-status" class="status status-warning">Needs clarification</strong>
+    </section>
+
+    <section class="review-overview" aria-labelledby="review-outcome-heading">
+      <div class="review-outcome">
+        <h2 id="review-outcome-heading">Needs clarification</h2>
+        <p id="review-outcome-reason">Required request details are still unconfirmed.</p>
+      </div>
+      <div class="review-evidence">
+        <div class="review-evidence-heading"><h3>Decision evidence</h3><span id="review-evidence-label" class="synthetic">Request review</span></div>
+        <ul id="review-evidence-list" class="review-evidence-list"></ul>
+        <blockquote id="review-source-excerpt" class="review-source-excerpt" hidden></blockquote>
+        <details id="review-details" class="review-details"><summary>View details</summary><div id="review-details-content"></div></details>
+        <div class="review-evidence-action"><button id="review-primary-action" type="button">Record hold</button><p id="review-action-guidance">Add a manager note before recording a hold.</p></div>
+      </div>
     </section>
 
     <nav class="workspace-tools" aria-label="Review tools">
@@ -45,6 +154,18 @@
       </details>
     </nav>
 
+    <nav class="workflow-tabs" aria-label="Request workflow">
+      <a class="workflow-tab is-current" id="request-workflow-tab" href="#request-review">1. Request review</a>
+      <a class="workflow-tab" id="capacity-workflow-tab" href="#capacity-workflow">2. Capacity review</a>
+    </nav>
+
+    <section class="request-key-strip" aria-label="Key request information">
+      <div><span>Requested work</span><strong id="key-requested-work">Campaign graphics</strong></div>
+      <div><span>Skill</span><strong id="key-skill">Not confirmed</strong></div>
+      <div><span>Effort</span><strong id="key-effort">Not confirmed</strong></div>
+      <div><span>Dates</span><strong id="key-dates">Not confirmed</strong></div>
+    </section>
+
     <section class="workspace-grid">
       <div class="primary-column">
         <section class="request-summary" aria-labelledby="blockers-heading">
@@ -57,6 +178,19 @@
           </div>
           <p id="copy-review-status" class="copy-status" aria-live="polite"></p>
         </section>
+
+        <aside id="slack-request-context" class="slack-request-context" aria-labelledby="slack-request-context-heading" hidden>
+          <div class="slack-demo-message">
+            <div class="slack-request-context-heading">
+              <h2 id="slack-request-context-heading">Slack message · Demo</h2>
+              <span id="slack-request-label" class="slack-demo-label">Simulated Slack data</span>
+            </div>
+            <div class="slack-demo-message-meta"><span id="slack-request-channel" class="slack-demo-channel"></span></div>
+            <blockquote id="slack-request-text"></blockquote>
+            <p class="slack-demo-message-byline"><span id="slack-request-sender"></span><time id="slack-request-time"></time></p>
+            <p class="slack-workload-disclaimer">Demo context only. Unconfirmed request details stay unconfirmed.</p>
+          </div>
+        </aside>
 
         <section class="request-facts" aria-labelledby="request-facts-heading">
           <h2 id="request-facts-heading">Request details</h2>
@@ -72,27 +206,34 @@
           <section class="decision" aria-labelledby="decision-heading">
             <h2 id="decision-heading">Next step</h2>
             <p id="next-action" class="next-action">Put the request on hold and follow up on the unresolved details.</p>
-            <button id="check-capacity" type="button">Check capacity</button>
-            <div class="hold-composer">
+            <div id="decision-state-summary" class="decision-state-summary">
+              <p id="decision-recommendation"></p>
+              <ul id="decision-missing-items" class="decision-missing-items" hidden></ul>
+              <a id="edit-missing-details" class="source-link" href="#request-editor" hidden>Edit request details</a>
+            </div>
+            <button id="decision-primary-action" class="decision-primary-action" type="button" hidden></button>
+            <div id="hold-composer" class="hold-composer">
               <button id="prepare-hold-note" type="button" class="text-button">Prepare hold note</button>
               <p>Draft only; it will not record a hold or replace your note.</p>
-              <section id="hold-note-draft" class="hold-note-draft" hidden aria-labelledby="hold-note-heading">
-                <div><h3 id="hold-note-heading">Hold follow-up draft</h3><p>Send the client questions below; complete the internal checks before staffing.</p></div>
-                <label>Questions for the client<textarea id="hold-client-questions" rows="5"></textarea></label>
-                <label>Internal checks<textarea id="hold-internal-checks" rows="4"></textarea></label>
-                <div class="hold-draft-actions"><button id="add-hold-draft" type="button" class="text-button">Add draft to decision note</button><span id="hold-draft-status" aria-live="polite"></span></div>
-              </section>
+              <details id="hold-note-draft" class="hold-note-draft" hidden>
+                <summary>Hold follow-up draft</summary>
+                <div class="hold-note-content">
+                  <p>Send the client questions below; complete the internal checks before staffing.</p>
+                  <label>Questions for the client<textarea id="hold-client-questions" rows="5"></textarea></label>
+                  <label>Internal checks<textarea id="hold-internal-checks" rows="4"></textarea></label>
+                  <div class="hold-draft-actions"><button id="add-hold-draft" type="button" class="text-button">Add draft to decision note</button><span id="hold-draft-status" aria-live="polite"></span></div>
+                </div>
+              </details>
             </div>
+            <div id="decision-form-slot">
             <form id="review-form">
-              <label>Potential candidate<select id="candidate" disabled aria-describedby="candidate-guidance"><option value="">Capacity not assessed</option></select></label>
-              <p id="candidate-guidance" class="field-guidance">Run the capacity check before choosing a potential candidate.</p>
-              <label class="commitment-review"><input id="confirm-schedule" type="checkbox" disabled> <span>I confirmed this candidate's schedule and dependencies allow on-time delivery.</span></label>
               <label class="hold-label"><input id="hold" type="checkbox"> Put this request on hold</label>
-              <label>Decision note / follow-up<textarea id="decision-note" required placeholder="Example: Hold until the client confirms the deadline and supplies approved assets."></textarea></label>
+              <label><span id="decision-note-label">Decision note / follow-up</span><textarea id="decision-note" required placeholder="Example: Hold until the client confirms the deadline and supplies approved assets."></textarea></label>
               <button type="submit">Record decision for this session</button>
               <p id="decision-message" class="decision-message" aria-live="polite"></p>
             </form>
-            <p class="session-note">This prototype does not save decisions, history, assignments, or client commitments after refresh.</p>
+            </div>
+            <p class="session-note">Review decisions stay available while you move between Home and Request Review. They clear after refresh.</p>
           </section>
         </aside>
 
@@ -100,27 +241,63 @@
           <summary>Edit request details</summary>
           <div class="request-editor-content">
             <p class="hint">Use confirmed information only. Unknown fields can remain blank while you record a hold.</p>
+            <section id="missing-details-editor" class="missing-details-editor" hidden>
+              <h3>Missing information to confirm</h3>
+              <ul id="missing-details-list"></ul>
+            </section>
             <label>Request title<input id="request-title" value="Spring launch graphics"></label>
             <label>What work is requested?<textarea id="description" required>Create campaign graphics for the spring launch.</textarea></label>
             <div class="field-grid">
               <label>Required skill<input id="skill" placeholder="Confirm with client"></label>
+            <label class="field-confirm"><input id="confirm-skill" type="checkbox"> Confirm required skill</label>
               <label>Estimated hours<input id="hours" type="number" min="1" placeholder="Confirm first"></label>
               <label>Confirm estimated hours<input id="confirm-hours" type="number" min="1" placeholder="Enter the same estimate"></label>
+            <label class="field-confirm"><input id="confirm-effort" type="checkbox"> Confirm effort estimate</label>
               <label>Start date<input id="start-date" type="date"></label>
               <label>Client deadline<input id="deadline" type="date"></label>
+            <label class="field-confirm"><input id="confirm-dates" type="checkbox"> Confirm start date and deadline</label>
             </div>
             <label>Required materials or approvals<textarea id="materials" placeholder="For example: approved copy, source images, final approver"></textarea></label>
+            <label class="field-confirm"><input id="confirm-materials" type="checkbox"> Confirm materials / approvals</label>
           </div>
         </details>
 
-        <section id="staffing-results" class="results" aria-live="polite"><h2>Capacity has not been assessed</h2><p>Potential candidates appear here only after the manager confirms request inputs and runs the aggregate capacity check.</p></section>
+        <section id="capacity-workflow" class="capacity-workflow" aria-labelledby="capacity-workflow-heading">
+          <div class="capacity-workflow-heading">
+            <div>
+              <h2 id="capacity-workflow-heading">Capacity check</h2>
+              <p id="capacity-date-range" class="capacity-date-range">Selected dates: not set</p>
+            </div>
+            <a id="edit-capacity-dates" class="source-link" href="#start-date">Edit request dates</a>
+          </div>
+          <div class="capacity-review-row">
+            <label class="commitment-review"><input id="confirm-commitments" type="checkbox"> <span>I reviewed committed work for <strong id="review-range">the selected date range</strong>.</span></label>
+            <div class="capacity-review-guidance">
+              <p id="workload-review-status" role="status">Set the start date and deadline to review committed work.</p>
+              <a id="workload-confirmation-link" href="#confirm-commitments" hidden>Go to workload confirmation</a>
+            </div>
+          </div>
+          <div class="capacity-action-row">
+            <button id="check-capacity" type="button">Check capacity</button>
+            <p class="hint">Run this after confirming request details and reviewing committed work for the selected dates.</p>
+          </div>
+          <section id="staffing-results" class="results" aria-live="polite"><h2>Capacity has not been assessed</h2><p>Potential candidates appear here only after the manager confirms request inputs and runs the aggregate capacity check.</p></section>
+          <div id="candidate-controls" class="candidate-controls" hidden>
+            <label>Potential candidate<select id="candidate" disabled aria-describedby="candidate-guidance"><option value="">Capacity not assessed</option></select></label>
+            <p id="candidate-guidance" class="field-guidance">Run the capacity check before choosing a potential candidate.</p>
+            <label class="commitment-review"><input id="confirm-schedule" type="checkbox" disabled> <span>I confirmed this candidate's schedule and dependencies allow on-time delivery.</span></label>
+            <p class="candidate-boundary"><strong>Not an assignment.</strong> Selecting this candidate records a manager follow-up only.</p>
+            <div id="candidate-decision-slot" class="candidate-decision-slot"></div>
+          </div>
+          <p id="candidate-compact" class="candidate-compact" hidden></p>
+        </section>
 
-        <details class="secondary-details">
+        <details id="capacity-details" class="secondary-details">
           <summary>Capacity inputs and workload assumptions</summary>
           <div class="secondary-details-content"><p class="hint">All team data below is synthetic. Committed work is unfinished work due within the selected dates and is subtracted once from aggregate capacity.</p>
+          <div id="maya-demo-workload-control" hidden><div class="maya-demo-workload-heading"><button id="load-maya-demo-workload" class="text-button" type="button">Load Maya demo workload</button><span class="synthetic">Synthetic demo data</span></div><p class="hint">Applies only to this live Slack review. The original message, request details, and any recorded hold stay unchanged.</p><p id="maya-demo-workload-status" class="decision-message" aria-live="polite"></p></div>
           <div class="table-wrap"><table><thead><tr><th>Team member</th><th>Skills</th><th>Daily capacity</th><th>Committed work within selected dates<br><small id="selected-range">Select request dates</small></th><th>Last availability confirmation</th></tr></thead><tbody id="team-body"></tbody></table></div>
-          <label class="commitment-review"><input id="confirm-commitments" type="checkbox"> <span>I reviewed committed work for <strong id="review-range">the selected date range</strong>.</span></label>
-          <p class="hint">Confirmation must be within 14 days before the request start date. This calculation does not check daily schedules, leave, time blocks, holidays, or dependencies.</p></div>
+          <p class="hint">Availability confirmation must be within 14 days before the request start date. This calculation does not check daily schedules, leave, time blocks, holidays, or dependencies.</p></div>
         </details>
 
         <details id="original-message" class="source-details">
@@ -134,6 +311,6 @@
     </section>
   </main>
   <footer>TeamFit prototype / synthetic data / rule-based aggregate capacity with optional AI interpretation</footer>
-  <script src="logic.js"></script><script src="ai-review.js"></script><script src="decision.js"></script><script src="review.js"></script><script src="hold-note.js"></script><script src="app.js"></script>
+  <script src="logic.js"></script><script src="ai-review.js"></script><script src="decision.js"></script><script src="review.js"></script><script src="hold-note.js"></script><script src="workload.js"></script><script src="slack-demo-data.js"></script><script src="home.js"></script><script src="app.js"></script>
 </body>
 </html>

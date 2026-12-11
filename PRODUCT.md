@@ -25,7 +25,10 @@ The manager works through one client request at a time. They may enter request d
 ## Capabilities and Constraints
 
 - This phase is a local prototype with synthetic data and no saved request history.
+- Optional Slack request import is read-only and server-configured; messages are loaded only on manager action, kept in page memory, and never confirm missing request details. Team capacity and the Maya workload example remain synthetic.
 - Session-only decision status must be clearly identified as not persisted.
+- Home uses a rotating prototype greeting: Jiah on first visit in a tab, then Suzy, Asla, Pengqi, and Jiah on successive browser reloads. The current index is held in sessionStorage; Home/Review navigation does not advance it. There is no user profile or login. Demo activity is separate synthetic data and must not be presented as account history.
+- Moving between Home and Request Review keeps the current review state in memory; a refresh clears session-only decisions.
 - Preserve manual request entry, optional AI interpretation with source excerpts, rule-based capacity checks, and manager confirmation.
 - Potential candidates are for manager follow-up only. They are not automatic assignments or approval to accept a client request.
 - Candidate selection requires a current capacity check and manager schedule/dependency confirmation.
@@ -35,6 +38,7 @@ The manager works through one client request at a time. They may enter request d
 ## Evidence on Hand
 
 - The local app includes synthetic team and request examples.
+- When configured, the app can read recent messages from one public Slack channel; no Slack workload-report source is configured in this phase.
 - The optional interpretation flow provides source excerpts and flags unsupported excerpts.
 - There is no saved request history, external scheduling integration, or assignment workflow in this phase.
 

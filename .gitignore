@@ -12,3 +12,5 @@ yarn-debug.log*
 skills-lock.json
 
 .vercel
+.impeccable/
+.taste-skill/
