@@ -6,7 +6,7 @@ TeamFit is a local manager tool for reviewing whether a team can take on new wor
 
 - **[Final Capstone Demo](https://teamfit-mktg6258-demo.vercel.app/)** — the version referenced in the final report.
 - **[Repository](https://github.com/Jiaah116/TeamFit)**
-- **[Evidence folder](evidence/)** — stakeholder findings, test records (including failures and baseline comparisons), system/data safeguards, AI-use record, and team contributions.
+- **[Evidence folder](evidence/)** — stakeholder findings, [marketing-test record](evidence/marketing-test.md), test records (including failures and baseline comparisons), [economic calculations and assumptions](evidence/economic-calculations.md), system/data safeguards, AI-use record, and team contributions.
 
 The public-demo links in the existing GitHub testing guides point to an **earlier version** of TeamFit. Reviewers should use the **Final Capstone Demo** link above for the final-report version.
 
