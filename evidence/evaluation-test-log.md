@@ -19,6 +19,8 @@ The following three comparisons used a manual review as the baseline and TeamFit
 
 Across these three exploratory runs, manual review totaled 643 seconds and TeamFit totaled 246 seconds (397 seconds less in total). This comparison does **not** establish a generalizable time-saving claim because the sample is small and the test conditions were not fully controlled. It does support the next tests: standardize comparable synthetic requests, counterbalance method order, define an explicit detail-caught checklist before the test, and test a real-workload integration assumption.
 
+**Submission interpretation:** Present these results as exploratory, directional evidence only. They are not a controlled effectiveness evaluation, causal proof of time savings, or a generalizable business-outcome claim.
+
 ### Feedback-led revision
 
 | Finding | Revision made | Expected result | Retest status |
