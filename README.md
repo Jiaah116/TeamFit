@@ -5,7 +5,7 @@ TeamFit is a local manager tool for reviewing whether a team can take on new wor
 ## Final capstone submission
 
 - **[Final Capstone Demo](https://teamfit-mktg6258-demo.vercel.app/)** — the version referenced in the final report.
-- **[Repository](https://github.com/Jiaah116/MKTG-phase-2)**
+- **[Repository](https://github.com/Jiaah116/TeamFit)**
 - **[Evidence folder](evidence/)** — stakeholder findings, test records (including failures and baseline comparisons), system/data safeguards, AI-use record, and team contributions.
 
 The public-demo links in the existing GitHub testing guides point to an **earlier version** of TeamFit. Reviewers should use the **Final Capstone Demo** link above for the final-report version.
